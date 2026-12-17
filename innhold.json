@@ -1,0 +1,51 @@
+{
+  "_hjelp": "Her kan du endre tekst som ikke hentes automatisk. Husk komma mellom linjer og anførselstegn rundt tekst.",
+
+  "sekunderPerSide": 15,
+  "antallArtikler": 5,
+  "skjulArtiklerSomInneholder": ["Andebupokalen"],
+  "hoppOverBilder": ["/2026/10/image-2.png"],
+
+  "nesteKamp": {
+    "dato": "2026-12-24",
+    "tekst": "torsdag 24. desember",
+    "hjemme": "Andebu J15-1",
+    "borte": "Flint J15-3",
+    "bane": "HSL arena KG",
+    "tid": "Tidspunkt ikke satt ennå"
+  },
+
+  "infoBokser": [
+    { "tittel": "Andebuhallen", "tekst": "All organisert bruk av hallgulv og garderober bookes i BookUp.", "farge": "red" },
+    { "tittel": "Klubbdommer", "tekst": "Bestill klubbdommer i Fløyta – andebudommer.vercel.app", "farge": "blue" },
+    { "tittel": "Takk til våre sponsorer", "tekst": "Skagerrak Sparebank · HSL · Ditt Klubbhus", "farge": "yellow" }
+  ],
+
+  "kretsSider": [
+    {
+      "stikkord": "Turneringer",
+      "stort": "NFF",
+      "lite": "Vestfold fotballkrets",
+      "farge": "blue",
+      "tittel": "Cuper i Vestfold i vinter",
+      "liste": [
+        ["28.–29. des", "Sandar Romjulscup", "Sandar Idrettslag"],
+        ["16.–17. jan", "Runarcupen", "Runar AIL"],
+        ["23.–24. jan", "Ditt Klubbhus Cup", "Ramnes Idrettsforening"],
+        ["30.–31. jan", "Fram Cup", "Idrettsforeningen Fram"],
+        ["6.–7. mars", "Per Bredesen Cup", "Ørn Horten"]
+      ],
+      "visTil": "2027-03-07"
+    },
+    {
+      "stikkord": "Kvinnefotball",
+      "stort": "2027",
+      "lite": "Nytt i seriesystemet",
+      "farge": "red",
+      "tittel": "Felles 4. divisjon for kvinner fra 2027",
+      "tekst": "Fra sesongen 2027 får Vestfold, Telemark og Buskerud en felles 4. divisjon for kvinner. Samtidig kommer det en helt ny 5. divisjon for kvinner. Vinneren av høstens opprykksliga i 4. divisjon går rett opp til 3. divisjon i 2027.",
+      "lenke": "https://www.fotball.no/kretser/vestfold/",
+      "visTil": "2027-04-30"
+    }
+  ]
+}

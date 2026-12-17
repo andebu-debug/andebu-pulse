@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andebu Pulse</title>
+<meta name="description" content="Infoskjerm for Andebu Fotball: dagens treninger og kamper, nytt fra klubben og NFF Vestfold.">
+<meta name="theme-color" content="#1d2330">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Andebu Pulse">
+<meta http-equiv="refresh" content="3600">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--logo:url(logo.png);--red:#d71f26;--blue:#2a57b4;--dark:#1d2330;--light:#f4f5f7;--mute:#8a93a6;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#0f131b;color:#fff;font-family:Inter,system-ui,sans-serif}
+.stage{width:100vw;height:56.25vw;margin:0 auto;position:relative;overflow:hidden;background:var(--dark);font-size:1vw}
+@media (min-aspect-ratio:16/9){.stage{width:177.78vh;height:100vh;font-size:1.7778vh}}
+h1,h2,h3,.big{font-family:Outfit,system-ui,sans-serif;margin:0;line-height:1.05}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{position:absolute;inset:0 0 auto 0;height:9em;background:#151a25;display:flex;align-items:center;gap:2em;padding:0 3em;border-bottom:.35em solid var(--red);overflow:hidden}
+.crest{width:6.6em;height:6.6em;background:var(--logo) center/contain no-repeat;flex:none}
+.brand h1{font-size:3em}.brand p{margin:.2em 0 0;color:var(--mute);font-size:1.5em}
+.tabs{display:flex;gap:.6em;margin-left:auto}
+.tabs b{font:600 1.45em Outfit;padding:.45em 1em;border-radius:2em;background:#232a3a;color:#b9c0cf;cursor:pointer}
+.tabs b.on{background:var(--blue);color:#fff}
+.clock{text-align:right;flex:none}.clock .big{font-size:4.4em;font-weight:700}.clock p{margin:0;color:var(--mute);font-size:1.4em}
+.xmas{font:600 1.4em Outfit;color:#ffd7d8;background:#3a1d26;padding:.25em .9em;border-radius:1em;white-space:nowrap}
+.flake{position:absolute;top:-1em;color:#fff;opacity:.7;font-size:1.3em;animation:fall 7s linear infinite}
+@keyframes fall{to{transform:translateY(9em)}}
+
+.slide{position:absolute;inset:9.35em 0 4.2em 0;padding:3em 3em 2em;display:none}
+.slide.on{display:block}
+.slide>h2{font-size:4.2em;font-weight:800;margin-bottom:.6em}
+.slide>h2 small{font:500 .4em Inter;color:var(--mute);margin-left:.8em;vertical-align:middle}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:2.5em;height:calc(100% - 7em)}
+.panel{background:#262d3d;border-radius:1.2em;padding:2em;overflow:hidden}
+.panel h3{font-size:2.3em;margin-bottom:.8em;display:flex;align-items:center;gap:.5em}
+.dot{width:.55em;height:.55em;border-radius:50%;display:inline-block}
+.tag{font:600 .9em Inter;letter-spacing:0;background:#ffcf3f;color:#1d2330;padding:.3em .7em;border-radius:.4em;margin-left:auto}
+.empty{font-size:2em;color:#c9cfdb;line-height:1.35}
+.empty b{display:block;font:700 1.6em Outfit;color:#fff;margin-bottom:.3em}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:1em;align-items:center;padding:.8em 0;border-bottom:.08em solid #394155;font-size:1.75em}
+.row:last-child{border:0}
+.row .t{font:700 1.25em Outfit;color:#fff}
+.row .team{font-weight:600}.row .sub{color:var(--mute);font-size:.8em}
+.pill{font-size:.8em;padding:.3em .8em;border-radius:1em;background:#33405e;white-space:nowrap}
+.row.now{background:#2f3e63;margin:0 -.6em;padding-inline:.6em;border-radius:.5em}
+.row.now .pill{background:var(--red)}
+
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:2em;height:calc(100% - 7em)}
+.card{border-radius:1.2em;padding:2em;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:#262d3d}
+.card:nth-child(1){grid-row:span 2;background:linear-gradient(160deg,#3a4360,#262d3d)}
+.card .d{font-size:1.4em;color:#e9ecf3;opacity:.85;margin-bottom:.5em}
+.card h3{font-size:2.3em;font-weight:700}
+.card:nth-child(1) h3{font-size:3.6em}
+.card .n{position:absolute;top:.5em;right:.7em;font:800 6em Outfit;opacity:.12}
+.art{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:100%;height:100%}
+.slide.article{padding:0}
+.pic{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:3em;overflow:hidden}
+.pic .when{font:800 9em/0.9 Outfit}.pic .when small{display:block;font-size:.35em;font-weight:600;opacity:.85;margin-top:.2em}
+.pic .ico{display:none}
+.pic::after{content:"";position:absolute;right:-6em;bottom:-6em;width:34em;height:34em;background:var(--logo) center/contain no-repeat;opacity:.13;pointer-events:none}
+.pic .note{font-size:1.3em;opacity:.75}
+.txt{padding:3em 4em 2.5em;overflow:hidden;display:flex;flex-direction:column;background:var(--light);color:var(--dark)}
+.kick{font:600 1.6em Outfit;color:var(--red);margin-bottom:.6em}
+.txt h2{font-size:3.4em;font-weight:800;margin-bottom:.5em}
+.txt p{font-size:1.75em;line-height:1.45;margin:0;color:#3a4256;max-width:34em}
+.more{margin-top:auto;display:flex;align-items:center;gap:1.5em;padding-top:1.5em;border-top:.1em solid #d9dce3}
+.qr{width:6em;height:6em;background:#fff;padding:.5em;border-radius:.4em;flex:none}
+.qr img,.qr canvas{width:100%!important;height:100%!important}
+.more b{display:block;font:700 1.9em Outfit}.more span{font-size:1.4em;color:#6b7387}
+
+.cups{list-style:none;margin:.2em 0 0;padding:0}
+.cups li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:1em;padding:.55em 0;border-bottom:.08em solid #d9dce3;font-size:1.8em}
+.cups li:last-child{border:0}.cups b{font-family:Outfit;color:var(--blue)}.cups span{color:#6b7387;font-size:.8em;display:block}
+.nff{font:800 5.5em/1 Outfit}.nff small{display:block;font-size:.3em;font-weight:600;opacity:.85;margin-top:.4em}
+
+.info{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2.5em;height:calc(100% - 7em)}
+.match{background:linear-gradient(135deg,var(--blue),#16316e);border-radius:1.2em;padding:2.5em;display:flex;flex-direction:column;justify-content:center}
+.match .lbl{font:600 1.6em Outfit;color:#c9d6f5}
+.vs{display:flex;align-items:center;gap:1em;margin:.6em 0;font:800 4.2em Outfit}
+.vs span{color:#ffcf3f;font-size:.6em}
+.match p{font-size:1.9em;margin:.2em 0;color:#e6ebf7}
+.tiles{display:grid;grid-template-rows:repeat(3,1fr);gap:1.5em}
+.tile{background:#262d3d;border-radius:1.2em;padding:1.6em 2em;border-left:.5em solid var(--red)}
+.tile h3{font-size:2.1em;margin-bottom:.3em}.tile p{font-size:1.5em;margin:0;color:#c9cfdb;line-height:1.35}
+
+.foot{position:absolute;inset:auto 0 0 0;height:4.2em;background:#151a25;display:flex;align-items:center;padding:0 3em;gap:1.5em;font-size:1em}
+.bar{flex:1;height:.45em;background:#2a3142;border-radius:1em;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red)}
+.foot span{font-size:1.4em;color:var(--mute)}
+
+.pic.foto{background-size:cover!important;background-position:center!important}
+.pic.foto::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 45%,rgba(0,0,0,.55))}
+.pic.foto::after{display:none}
+.pic>*{position:relative;z-index:1}
+.klist{list-style:none;margin:0;padding:0}
+.klist li{font:600 2.1em/1.25 Outfit;padding:.55em 0;border-bottom:.05em solid #d9dce3;color:var(--dark)}
+.klist li:last-child{border:0}
+.tile.blue{border-color:var(--blue)}.tile.yellow{border-color:#ffcf3f}
+.feil{position:absolute;right:1em;bottom:4.6em;font-size:1em;color:#ffb3b5;opacity:.7}
+
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<header class="top">
+  <div class="crest" role="img" aria-label="Andebu IL"></div>
+  <div class="brand"><h1>Andebu Fotball</h1><p>Fotball skal være gøy for alle!</p></div>
+  <nav class="tabs"><b class="on">I dag</b><b id="tabk">Klubben</b><b id="tabr">Kretsen</b><b>Kommer</b></nav>
+  <div class="clock"><div class="big" id="clock"></div><p id="date"></p></div>
+  <span class="flake" style="left:22%">❄</span><span class="flake" style="left:41%;animation-delay:2s">❄</span><span class="flake" style="left:63%;animation-delay:4s">❄</span><span class="flake" style="left:78%;animation-delay:1s">❄</span>
+</header>
+<div id="slides"><section class="slide on" data-g="0"><h2>Laster …</h2></section></div>
+<div class="feil" id="feil"></div>
+<footer class="foot"><span id="upd">Henter data …</span><div class="xmas" id="xmas"></div><div class="bar"><i id="prog"></i></div><span id="pg"></span></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

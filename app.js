@@ -136,7 +136,8 @@
     x.style.display = jule ? '' : 'none';
     x.innerHTML = left > 0 ? left + (left === 1 ? ' dag' : ' dager') + ' til julaften' : 'God jul!';
     var f = document.querySelectorAll('.flake');
-    for (var k = 0; k < f.length; k++) f[k].style.display = jule ? '' : 'none';
+    var sno = d < new Date(2027, 2, 1); // snø til og med februar 2027
+    for (var k = 0; k < f.length; k++) f[k].style.display = sno ? '' : 'none';
   }
 
   for (var k = 0; k < tabs.length; k++) (function (k) {
